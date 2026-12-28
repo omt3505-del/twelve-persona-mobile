@@ -179,6 +179,32 @@ async function verifyAccessCode(event) {
   }
 }
 
+async function unlockFromDeliveryLink() {
+  const url = new URL(window.location.href);
+  const suppliedCode = url.searchParams.get('code');
+  if (!suppliedCode) return;
+
+  url.searchParams.delete('code');
+  const normalized = normalizeAccessCode(suppliedCode);
+  let valid = false;
+  try {
+    valid = normalized.length > 0
+      && Boolean(window.crypto && window.crypto.subtle)
+      && await digestAccessCode(normalized) === ACCESS_CODE_DIGEST;
+  } catch (error) {
+    valid = false;
+  }
+
+  if (valid) {
+    accessGranted = true;
+    saveAccess();
+    const query = url.searchParams.toString();
+    window.history.replaceState(null, '', `${url.pathname}${query ? `?${query}` : ''}#quiz`);
+  } else {
+    window.history.replaceState(null, '', `${url.pathname}${url.search}#home`);
+  }
+}
+
 function loadState() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -1131,7 +1157,8 @@ function bindEvents() {
 
 /* ───────────────────────── 启动 ───────────────────────── */
 
-function init() {
+async function init() {
+  await unlockFromDeliveryLink();
   if (hasShareParam() && !window.location.hash) {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#result`);
   }
