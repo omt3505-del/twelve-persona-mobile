@@ -1,6 +1,6 @@
 # 十二系情感人设测试
 
-> 部署说明：本文件夹是独立的手机新版，基于上游 MIT 许可项目部署。`mobile-glow.css` 只在 600px 及以下宽度生效，把手机竖屏重绘为深色「午夜星图」界面；600px 以上继续使用原有的暖纸色桌面排版。电脑原版保留在 <https://omt3505-del.github.io/twelve-persona/>，手机新版位于 <https://omt3505-del.github.io/twelve-persona-mobile/>。两版均有店主自用的兑换码入口，兑换码不在仓库中记录；上游版权、MIT 许可和来源说明均予保留。
+> 部署说明：本文件夹是独立的手机新版，基于上游 MIT 许可项目部署。`mobile-glow.css` 在新版中始终生效，把界面重绘为深色「午夜星图」；手机上铺满竖屏，在电脑上则居中显示为 430px 宽的手机画幅。暖纸色电脑原版独立保留在 <https://omt3505-del.github.io/twelve-persona/>，新版位于 <https://omt3505-del.github.io/twelve-persona-mobile/>。两版均有店主自用的兑换码入口，兑换码不在仓库中记录；上游版权、MIT 许可和来源说明均予保留。
 
 **你在爱里，是哪一系？**
 24 个亲密关系瞬间 · 12 种情感引力 · 约 4 分钟
