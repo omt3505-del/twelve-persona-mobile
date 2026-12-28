@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omt3505-del.github.io/twelve-persona-mobile/sitemap.xml
